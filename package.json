@@ -17,10 +17,10 @@
         "@types/node": "26.6.6"
     },
     "devDependencies": {
-        "@enormora/eslint-config-base": "0.0.77",
-        "@enormora/eslint-config-node": "0.0.54",
-        "@enormora/eslint-config-test-base": "0.0.48",
-        "@enormora/eslint-config-typescript": "0.0.85",
+        "@enormora/eslint-config-base": "0.0.92",
+        "@enormora/eslint-config-node": "0.0.58",
+        "@enormora/eslint-config-test-base": "0.0.59",
+        "@enormora/eslint-config-typescript": "0.0.97",
         "@ls-lint/ls-lint": "2.3.2",
         "@overkill-dev/test": "0.0.31",
         "@packtory/cli": "0.0.125",
