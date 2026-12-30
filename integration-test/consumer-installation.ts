@@ -26,15 +26,16 @@ export async function installConsumer(packages: readonly (keyof typeof artifacts
     const consumersFolder = path.join(tmpdir(), 'enormora-tsconfig-consumers');
     await mkdir(consumersFolder, { recursive: true });
     const folder = await mkdtemp(path.join(consumersFolder, 'consumer-'));
+    const dependencyEntries = packages.map(function packageArtifact(name) {
+        return [ name, `file:${path.join(repositoryFolder, 'target', artifacts[name])}` ] as const;
+    });
     await writeFile(
         path.join(folder, 'package.json'),
         JSON.stringify({
             name: 'tsconfig-consumer',
             private: true,
             type: 'module',
-            dependencies: Object.fromEntries(packages.map(function packageArtifact(name) {
-                return [ name, `file:${path.join(repositoryFolder, 'target', artifacts[name])}` ];
-            }))
+            dependencies: Object.fromEntries(dependencyEntries)
         })
     );
     const result = await runCommand('npm', [

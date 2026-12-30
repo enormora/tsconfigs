@@ -22,10 +22,11 @@ export const testNode = suite(
         return suite(compiler.name, [
             ...environments.map(function environmentTest(environment) {
                 return test(`${environment.preset} exposes only its environment`, async function (scope) {
-                    const folder = await writeProject(consumer, {
-                        extends: `@enormora/tsconfig/${environment.preset}.json`,
-                        files: [ 'index.ts' ]
-                    }, { 'index.ts': environment.source });
+                    const folder = await writeProject(
+                        consumer,
+                        { extends: `@enormora/tsconfig/${environment.preset}.json`, files: [ 'index.ts' ] },
+                        { 'index.ts': environment.source }
+                    );
                     const checked = await runCompiler(compiler.command, folder, [ '--project', 'tsconfig.json' ]);
                     scope.assert.annotated(checked.output).equal(checked.exitCode, 0);
                     await writeFile(path.join(folder, 'index.ts'), 'export const environment = process;');
@@ -49,9 +50,11 @@ export const testNode = suite(
             }),
             test('rejects DOM globals in Node and worker code', async function (scope) {
                 for (const preset of [ '@enormora/tsconfig-node/tsconfig.json', '@enormora/tsconfig/worker.json' ]) {
-                    const folder = await writeProject(consumer, { extends: preset, files: [ 'index.ts' ] }, {
-                        'index.ts': 'export const root = document.documentElement;'
-                    });
+                    const folder = await writeProject(
+                        consumer,
+                        { extends: preset, files: [ 'index.ts' ] },
+                        { 'index.ts': 'export const root = document.documentElement;' }
+                    );
                     const result = await runCompiler(compiler.command, folder, [ '--project', 'tsconfig.json' ]);
                     scope.assert.notEqual(result.exitCode, 0);
                     scope.assert.match(result.output, /Cannot find name 'document'/v);
@@ -203,10 +206,10 @@ export const testNode = suite(
                     )
                 ]);
                 const rebuilt = await runCompiler(compiler.command, folder, [ '--build', '--stopBuildOnErrors' ]);
-                scope.assert.annotated(rebuilt.output).deepEqual({
-                    exitCode: rebuilt.exitCode,
-                    codes: diagnosticCodes(rebuilt)
-                }, { exitCode: compiler.name === 'typescript' ? 2 : 1, codes: [ 2322 ] });
+                scope.assert.annotated(rebuilt.output).deepEqual(
+                    { exitCode: rebuilt.exitCode, codes: diagnosticCodes(rebuilt) },
+                    { exitCode: compiler.name === 'typescript' ? 2 : 1, codes: [ 2322 ] }
+                );
                 scope.assert.match(
                     await readFile(path.join(folder, 'output/library/index.d.ts'), 'utf8'),
                     /answer: string/v
