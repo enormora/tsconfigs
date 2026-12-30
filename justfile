@@ -8,6 +8,7 @@ lint:
     ls-lint -config configs/ls-lint.yml
     knip --config configs/knip.json
     depcruise integration-test configs packtory.config.js --config configs/dependency-cruiser.config.ts
+    jscpd integration-test --config configs/jscpd.json
 
 compile:
     node node_modules/typescript/bin/tsc --build --stopBuildOnErrors

@@ -23,6 +23,7 @@
     "ignoreDependencies": [
         "@ls-lint/ls-lint",
         "@packtory/cli",
-        "@packtory/github-release-gate"
+        "@packtory/github-release-gate",
+        "jscpd"
     ]
 }
