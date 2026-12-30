@@ -69,7 +69,7 @@ jobs:
             - name: Evaluate GitHub release gate
               id: release-gate
               if: ${{ !inputs.publish_now }}
-              run: npx github-release-gate
+              run: npx just release-gate
               env:
                   CI_WORKFLOW_FILE: continuous-integration.yml
                   CHECKED_OUT_HEAD_HASH: ${{ steps.main-head.outputs.main_head_sha }}
@@ -109,4 +109,4 @@ jobs:
                   npm view "@packtory/cli@${version}" --json | jq -e '.dist.attestations.url'
             - run: npx just compile
             - name: Publish with provenance
-              run: npx packtory publish --no-dry-run
+              run: npx just publish
