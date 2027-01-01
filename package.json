@@ -14,7 +14,7 @@
         "node": "^26.13.1"
     },
     "dependencies": {
-        "@types/node": "26.6.6"
+        "@types/node": "26.6.12"
     },
     "devDependencies": {
         "@enormora/eslint-config-base": "0.0.93",
