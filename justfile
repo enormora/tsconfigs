@@ -15,7 +15,7 @@ compile:
 
 integration-test: pack
     node integration-test/prepare-consumers.entry-point.ts
-    overkill run --config configs/overkill.config.ts --profile integration
+    NODE_OPTIONS=--disable-warning=PERM0004 overkill run --config configs/overkill.config.ts --profile integration
 
 pack:
     packtory pack @enormora/tsconfig --format tar --out target/tsconfig.tgz --version {{version}}
