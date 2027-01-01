@@ -53,7 +53,7 @@ jobs:
                   fi
                   echo "should_publish=true" >> "$GITHUB_OUTPUT"
                   echo "reason=manual publish override confirmed" >> "$GITHUB_OUTPUT"
-            - uses: actions/setup-node@v7.1.0
+            - uses: actions/setup-node@v7.2.0
               if: ${{ !inputs.publish_now }}
               with:
                   node-version-file: package.json
@@ -98,7 +98,7 @@ jobs:
               with:
                   ref: ${{ needs.evaluate-gate.outputs.main_head_sha }}
                   persist-credentials: false
-            - uses: actions/setup-node@v7.1.0
+            - uses: actions/setup-node@v7.2.0
               with:
                   node-version-file: package.json
             - run: npm ci --ignore-scripts
