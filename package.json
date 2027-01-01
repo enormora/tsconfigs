@@ -34,6 +34,6 @@
         "typescript": "6.0.3",
         "typescript-beta": "npm:typescript@7.1.2",
         "typescript-native": "npm:typescript@7.0.2",
-        "typescript-next": "npm:typescript@7.1.0-dev.20261109.1"
+        "typescript-next": "npm:typescript@7.1.2"
     }
 }
