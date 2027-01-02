@@ -1,6 +1,6 @@
-import { defineConfig } from '@overkill-dev/test/config';
+import { defineConfig, type Config } from '@overkill-dev/test/config';
 
-export const config = defineConfig({
+export const config: Config = defineConfig({
     runtimeStateDir: 'target/.overkill',
     profiles: {
         integration: {
