@@ -22,7 +22,7 @@
         "@enormora/eslint-config-test-base": "0.0.60",
         "@enormora/eslint-config-typescript": "0.0.98",
         "@ls-lint/ls-lint": "2.3.2",
-        "@overkill-dev/test": "0.0.115",
+        "@overkill-dev/test": "0.0.116",
         "@packtory/cli": "0.0.133",
         "@packtory/github-release-gate": "0.0.94",
         "dependency-cruiser": "18.9.1",
