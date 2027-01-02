@@ -27,7 +27,7 @@
         "@packtory/github-release-gate": "0.0.93",
         "dependency-cruiser": "18.9.1",
         "eslint": "10.17.0",
-        "jscpd": "5.4.4",
+        "jscpd": "5.5.0",
         "knip": "6.59.0",
         "rust-just": "1.59.0",
         "tslib": "2.9.1",
